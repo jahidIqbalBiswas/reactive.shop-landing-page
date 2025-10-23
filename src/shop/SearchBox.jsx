@@ -1,24 +1,13 @@
 import { useContext, useState } from "react";
 import { ProductContext } from "../contexts/";
 export default function SearchBox() {
-  const { products, setProducts } = useContext(ProductContext);
+  const { products, dispatch } = useContext(ProductContext);
   const [allProducts] = useState(products);
   function handleSearch(e) {
-    const query = e.target.value;
-
-    if (
-      query === "" ||
-      !products.find((product) =>
-        product.title.toLowerCase().includes(query.toLowerCase())
-      )
-    ) {
-      setProducts(allProducts);
-    } else {
-      const filtered = products.filter((product) =>
-        product.title.toLowerCase().includes(query.toLowerCase())
-      );
-      setProducts(filtered);
-    }
+    dispatch({
+      type: "SEARCH_PRODUCTS",
+      payload: { query: e.target.value, allProducts },
+    });
   }
   return (
     <>
@@ -37,9 +26,9 @@ export default function SearchBox() {
           stroke="currentColor"
         >
           <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
             d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
           />
         </svg>

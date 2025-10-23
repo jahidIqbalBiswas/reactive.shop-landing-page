@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { ProductContext } from "../contexts";
+import NotFound from "../NotFound";
 import ProductCard from "./ProductCard";
 export default function ProductList() {
   const { products, dispatch } = useContext(ProductContext);
@@ -35,9 +36,13 @@ export default function ProductList() {
       </div>
 
       <div className="product-grid">
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
+        {products.length > 0 ? (
+          products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))
+        ) : (
+          <NotFound />
+        )}
       </div>
     </div>
   );

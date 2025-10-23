@@ -40,7 +40,7 @@ export default function ProductCard({ product }) {
         <p className="font-bold">${product.price}</p>
         {findInCart(product.id) ? (
           <button
-            class="w-full mt-2 bg-red-800 py-1 text-gray-100 rounded flex items-center justify-center"
+            className="w-full mt-2 bg-red-800 py-1 text-gray-100 rounded flex items-center justify-center"
             onClick={() => handleRemoveFromCart(product)}
           >
             Remove from Cart

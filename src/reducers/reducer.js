@@ -66,6 +66,17 @@ const reducer = (state, action) => {
         sortedProducts.sort((a, b) => b.price - a.price);
       return { ...state, products: sortedProducts };
     }
+    case "SEARCH_PRODUCTS": {
+      const query = action.payload.query;
+      if (query === "") {
+        return { ...state, products: action.payload.allProducts };
+      } else {
+        const filtered = state.products.filter((product) =>
+          product.title.toLowerCase().includes(query.toLowerCase())
+        );
+        return { ...state, products: filtered };
+      }
+    }
     default:
       return state;
   }
